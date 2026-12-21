@@ -4,11 +4,12 @@ import Footer from "../components/comman/Footer"
 // import ReviewSlider from "../components/Common/ReviewSlider"
 import ContactDetails from "../components/core/ContactUsPage/ContactDetails"
 import ContactForm from "../components/core/ContactUsPage/ContactForm"
+import ReviewSlider from "../components/comman/ReviewSlider"
 
 const Contact = () => {
   return (
     <div>
-      <div className="mx-auto mt-20 flex w-11/12 max-w-maxContent flex-col justify-between gap-10 text-white lg:flex-row">
+      <div className="mx-auto mt-[110px]  flex w-11/12 max-w-maxContent flex-col justify-between gap-10 text-white lg:flex-row">
         {/* Contact Details */}
         <div className="lg:w-[40%]">
           <ContactDetails />
@@ -25,7 +26,8 @@ const Contact = () => {
           Reviews from other learners
         </h1>
         {/* <ReviewSlider /> */}
-        <h1>here is Review slider </h1>
+        {/* <h1>here is Review slider </h1> */}
+          <ReviewSlider/>
       </div>
       <Footer />
     </div>

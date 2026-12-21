@@ -18,10 +18,11 @@ const RenderCartCourses = () => {
     <div>
     {
         cart.map((course, index) => (
-            <div>
+            <div key={index} className=" bg-gray-700 rounded-lg p-3 text-white mb-5 ">
+                {/* <div className="flex items-center gap-4"> */}
                 <div>
                     <img src={course?.thumbnail} />
-                    <div>
+                    <div className="flex flex-col gap-2 p-4">
                         <p>{course?.courseName}</p>
                         <p>{course?.category?.name}</p>
                         <div>
@@ -41,15 +42,16 @@ const RenderCartCourses = () => {
                     </div>
                 </div>
 
-                <div>
+                <div className="flex items-start justify-between gap-4 p-4 rounded-lg hover:bg-gray-500">
                     <button
                     onClick={() => dispatch(removeFromCart(course._id))}
+                    className="flex items-center gap-2 text-red-500 hover:text-red-700 font-bold "
                     >
                         <RiDeleteBin6Line/>
                         <span>Remove</span>
                     </button>
 
-                    <p>Rs {course?.price} </p>
+                    <p className="text-xl font-bold text-gray-900 ">Rs {course?.price} </p>
                 </div>
             </div>
         ))

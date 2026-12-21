@@ -249,7 +249,7 @@ const Navbar = () => {
   // )
 
   return (
-    <div className="flex items-center justify-center border-b border-gray-700 bg-black py-3">
+    <div className="flex items-center justify-center border-b border-gray-700 bg-black py-3  fixed top-0 left-0 right-0  z-50 ">
       <div className="flex w-11/12 max-w-maxContent items-center justify-between">
         {/* Logo */}
         <Link to="/">
@@ -354,7 +354,7 @@ const Navbar = () => {
                   bg-gray-800 px-4 py-2
                   text-sm text-white
                   transition-all duration-200
-                  hover:bg-gray-900
+                  hover:bg-gray-800
                 "
                 >
                   Log In
@@ -368,7 +368,7 @@ const Navbar = () => {
                   bg-gray-800 px-4 py-2
                   text-sm text-white
                   transition-all duration-200
-                  hover:bg-gray-900
+                  hover:bg-gray-800
                 "
                 >
                   Sign Up

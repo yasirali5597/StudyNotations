@@ -7,6 +7,9 @@ import { setLoading } from "../../slice/courseSlice"
 import { apiConnector } from "../apiconnector"
 import { courseEndpoints } from "../apis"
 import { useDispatch } from "react-redux"
+// import { apiConnector } from "../apiconnector";
+// import { catalogData } from "../apis";
+import { catalogData } from "../apis";
 
 const {
   COURSE_DETAILS_API,
@@ -25,7 +28,39 @@ const {
   GET_FULL_COURSE_DETAILS_AUTHENTICATED,
   CREATE_RATING_API,
   LECTURE_COMPLETION_API,
+  // CATALOGPAGEDATA_API 
 } = courseEndpoints
+
+
+
+
+const { CATALOGPAGEDATA_API } = catalogData;
+
+
+
+export const getCatalogPageData = async (categoryId) => {
+  try {
+    const response = await apiConnector(
+      "POST",
+      CATALOGPAGEDATA_API,
+      { categoryId }
+    );
+
+    console.log("CATALOG PAGE DATA:", response.data);
+
+    return response.data;
+  } catch (error) {
+    console.log(
+      "GET CATALOG PAGE DATA ERROR:",
+      error.response?.data || error.message
+    );
+
+    return {
+      success: false,
+      message: error.response?.data?.message || error.message,
+    };
+  }
+};
 
 
 // const dispatch = useDispatch()
@@ -221,7 +256,7 @@ export const createSubSection = async (data, token) => {
       throw new Error("Could Not Add Lecture")
     }
     toast.success("Lecture Added")
-    result = response?.data?.data
+    result = response?.data?.updatedSection
   } catch (error) {
     console.log("CREATE SUB-SECTION API ERROR............", error)
     toast.error(error.message)
@@ -387,7 +422,7 @@ export const getFullDetailsOfCourse = async (courseId, token) => {
   } catch (error) {
     console.log("COURSE_FULL_DETAILS_API API ERROR............", error)
     result = error.response.data
-    // toast.error(error.response.data.message);
+    toast.error(error.response.data.message);
   }
   toast.dismiss(toastId)
   //   dispatch(setLoading(false));
@@ -438,7 +473,7 @@ export const createRating = async (data, token) => {
     success = true
   } catch (error) {
     success = false
-    console.log("CREATE RATING API ERROR............", error)
+    console.log("CREATE RATING API ERROR11............", error)
     toast.error(error.message)
   }
   toast.dismiss(toastId)

@@ -5,8 +5,8 @@ import { useParams } from "react-router-dom"
 import {
   fetchCourseDetails,
   getFullDetailsOfCourse,
-} from "../../../../services/operations/courseDetailsAPI"
-import { setCourse, setEditCourse } from "../../../../slices/courseSlice"
+} from "../../../../services/operation/courseDetailsAPI"
+import { setCourse, setEditCourse } from "../../../../slice/courseSlice"
 import RenderSteps from "../AddCourse/RenderSteps"
 
 export default function EditCourse() {
@@ -16,18 +16,18 @@ export default function EditCourse() {
   const [loading, setLoading] = useState(false)
   const { token } = useSelector((state) => state.auth)
 
-  useEffect(() => {
-    ;(async () => {
+  useEffect( () => {
+    const populateCourse = async() =>{
       setLoading(true)
-      const result = await getFullDetailsOfCourse(courseId, token)
-      if (result?.courseDetails) {
-        dispatch(setEditCourse(true))
-        dispatch(setCourse(result?.courseDetails))
+      const result = await getFullDetailsOfCourse(courseId, token); 
+      if(result?.courseDetails) {
+        dispatch(setEditCourse(true));
+        dispatch(setCourse(result?.courseDetails));
       }
-      setLoading(false)
-    })()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+      setLoading(false) 
+    }
+    populateCourse();
+  } , [])
 
   if (loading) {
     return (
@@ -39,14 +39,14 @@ export default function EditCourse() {
 
   return (
     <div>
-      <h1 className="mb-14 text-3xl font-medium text-richblack-5">
+      <h1 className="mb-14 text-3xl font-medium text-white">
         Edit Course
       </h1>
-      <div className="mx-auto max-w-[600px]">
+      <div className="mx-auto max-w-[600px] text-white">
         {course ? (
           <RenderSteps />
         ) : (
-          <p className="mt-14 text-center text-3xl font-semibold text-richblack-100">
+          <p className="mt-14 text-center text-3xl font-semibold text-white">
             Course not found
           </p>
         )}

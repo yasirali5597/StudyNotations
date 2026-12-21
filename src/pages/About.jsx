@@ -12,6 +12,7 @@ import Quote from "../components/core/AboutPage/Quote"
 import HighlightText from "../components/core/HomePage/HighlightText"
 import StatsComponenet from "../components/core/AboutPage/StatsComponenet"
 import LearningGrid from "../components/core/AboutPage/LearningGrid"
+import ReviewSlider from "../components/comman/ReviewSlider"
 
 const About = () => {
 
@@ -124,7 +125,7 @@ const About = () => {
 
 
 
-        {/* <ReviewSlider /> */}
+        <ReviewSlider />
 
 
 
@@ -133,9 +134,7 @@ const About = () => {
       <Footer />
     </div>
 
-    // <div>
-    //   hellow
-    // </div>
+    
   )
 
 }

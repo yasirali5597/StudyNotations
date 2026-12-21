@@ -29,7 +29,7 @@ function Course_Slider({ Courses }) {
               slidesPerView: 3,
             },
           }}
-          className="max-h-[30rem]"
+          className="max-h-[30rem] text-white border-green-500 "
         >
           {Courses?.map((course, i) => (
             <SwiperSlide key={i}>
@@ -38,7 +38,7 @@ function Course_Slider({ Courses }) {
           ))}
         </Swiper>
       ) : (
-        <p className="text-xl text-richblack-5">No Course Found</p>
+        <p className="text-xl text-white ">No Course Found</p>
       )}
     </>
   )

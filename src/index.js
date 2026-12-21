@@ -10,6 +10,7 @@ import authReducer from "./slice/authSlice"
 import profileReducer from "./slice/profileSlice"
 import courseReducer from "./slice/courseSlice"
 import cartReducer from "./slice/cartSlice"
+import viewCourseReducer from "./slice/viewCourseSlice"
 
 // import { combineReducers } from "redux";
 
@@ -22,6 +23,7 @@ const store = configureStore({
     cart: cartReducer,
     // course:courseReducer
     course: courseReducer,
+    viewCourse: viewCourseReducer,
   },
 });
 console.log(profileReducer)

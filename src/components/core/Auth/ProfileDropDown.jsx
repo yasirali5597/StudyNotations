@@ -19,7 +19,7 @@ export default function ProfileDropdown() {
   if (!user) return null
 
   return (
-    <div className="relative  "  ref={ref} >
+    <div className="relative"  ref={ref} >
     <button onClick={() => setOpen(!open)} className="flex items-center gap-x-1">
       <div className="flex items-center gap-x-1">
         <img
@@ -27,13 +27,13 @@ export default function ProfileDropdown() {
           alt={`profile-${user?.firstName}`}
           className="aspect-square w-[30px] rounded-full object-cover"
         />
-        <AiOutlineCaretDown className="text-sm text-white" />
+        <AiOutlineCaretDown className="text-lg text-red-600 animate-bounce" />
       </div>
       </button>
       {open && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="absolute top-[125%] right-0 z-[1000] w-[180px]  divide-richblack-700 overflow-hidden rounded-md border-[1px] border-richblack-700 bg-richblack-800 mt-2"
+          className="absolute top-[125%] right-0 z-[1000] w-[180px]  divide-gray-700 overflow-hidden rounded-md border-[1px] border-gray-100 bg-gray-800 mt-2"
           ref={ref}
         >
           <Link to="/dashboard/my-profile" 

@@ -1,5 +1,7 @@
 const Profile = require("../models/Profile");
 const User = require("../models/UserSchema");
+const CourseProgress = require("../models/courseKiProgress");
+// const convertSecondsToDuration = require("../utils/sectionToDuration");
 
 
 
@@ -61,10 +63,10 @@ if (!gender) {
 };
 // explore how can be schedule this deletetion opearations
 // delete account
-exports.deleteAccount = async (req, res) => {
+exports.deleteAccount  = async (req, res) => {
   try {
     // get id
-    const id = req.body;
+    const id = req.user.id;
 
     //validation
     const userDetails = await User.findById(id);
@@ -74,6 +76,7 @@ exports.deleteAccount = async (req, res) => {
         message: "user not found ",
       });
     }
+
     // profile delete
     await Profile.findByIdAndDelete({ _id: userDetails.additionalDetails });
     // todo hw unenroll user  from all enroll course
@@ -115,3 +118,85 @@ exports.getAllUserDetails = async (req, res) => {
     });
   }
 };
+
+exports.getEnrolledCourses = async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        let userDetails = await User.findById(userId)
+            .populate({
+                path: "course",
+                populate: {
+                    path: "courseContent",
+                    populate: {
+                        path: "subSection",
+                    },
+                },
+            })
+            .exec()
+    userDetails = userDetails.toObject()
+    var SubsectionLength = 0
+    for (var i = 0; i < userDetails.course.length; i++) {
+      let totalDurationInSeconds = 0
+      SubsectionLength = 0
+      for (var j = 0; j < userDetails.course[i].courseContent.length; j++) {
+        totalDurationInSeconds += userDetails.course[i].courseContent[
+          j
+        ].subSection.reduce((acc, curr) => acc + parseInt(curr.timeDuration), 0)
+        userDetails.course[i].totalDuration = convertSecondsToDuration(
+          totalDurationInSeconds
+        )
+        SubsectionLength +=
+          userDetails.course[i].courseContent[j].subSection.length
+      }
+      let courseProgressCount = await CourseProgress.findOne({
+        courseID: userDetails.course[i]._id,
+        userId: userId,
+      })
+      courseProgressCount = courseProgressCount?.completedVideos.length
+      if (SubsectionLength === 0) {
+        userDetails.course[i].progressPercentage = 100
+      } else {
+        // To make it up to 2 decimal point
+        const multiplier = Math.pow(10, 2)
+        userDetails.course[i].progressPercentage =
+          Math.round(
+            (courseProgressCount / SubsectionLength) * 100 * multiplier
+          ) / multiplier
+      }
+    }
+
+
+
+        if (!userDetails) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Enrolled courses fetched successfully",
+            data: userDetails.course,
+        });
+
+    } catch (error) { 
+        console.log("GET ENROLLED COURSES ERROR:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+    }
+};
+
+function convertSecondsToDuration(totalSeconds) {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = Math.floor((totalSeconds % 3600) % 60);
+
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  if (minutes > 0) return `${minutes}m ${seconds}s`;
+  return `${seconds}s`;
+}

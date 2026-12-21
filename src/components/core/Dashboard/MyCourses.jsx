@@ -19,7 +19,7 @@ export default function MyCourses() {
         setCourses(result)
       }
     }
-    fetchCourses()
+    fetchCourses() 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

@@ -27,9 +27,10 @@ import AddCourse from "../src/components/core/Dashboard/AddCourse/index";
 import Catalog from "./pages/Catalog";
 import Instructor from "./components/core/Dashboard/AddCourse/InstructorDashboard/Instructor";
 import MyCourses from "./components/core/Dashboard/MyCourses";
-// import EditCourse from "./components/core/Dashboard/EditCourse";
-
-
+import EditCourse from "./components/core/Dashboard/EditCourse";
+import CourseDetails from "./pages/CourseDetails";
+import ViewCourse from "../src/pages/ViewCourse";
+import VideoDetails from "../src/components/core/ViewCourse/VideoDetails"
 
 const App = () => {
   const dispatch = useDispatch();
@@ -45,7 +46,9 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
 
-        <Route path="Catalog/:catalogName" element={<Catalog />} />
+        <Route path="catalog/:catalogName" element={<Catalog />} />
+
+        <Route path="courses/:courseId" element={<CourseDetails />} />
 
         <Route
           path="signup"
@@ -77,8 +80,8 @@ const App = () => {
           path="verify-email"
           element={
             <OpenRoute>
-            <VerifyEmail />
-              </OpenRoute>
+              <VerifyEmail />
+            </OpenRoute>
           }
         />
 
@@ -94,9 +97,9 @@ const App = () => {
         <Route
           path="about"
           element={
-            <OpenRoute>
+            // <OpenRoute>
               <About />
-            </OpenRoute>
+            // </OpenRoute>
           }
         />
 
@@ -118,25 +121,20 @@ const App = () => {
         >
           <Route path="dashboard/my-profile" element={<MyProfile />} />
           <Route path="dashboard/settings" element={<Settings />} />
-          {/* <Route path="dashboard/enrolled-courses" element={<EnrolledCourses/>}/>
-          <Route path="dashboard/cart" element={<Cart />} /> */}
-          {/* <Route path="dashboard/add-course" element={<AddCourse/> }/> */}
+          {/* <Route path="dashboard/enrolled-courses" element={<EnrolledCourses/>}/> */}
+          <Route path="dashboard/cart" element={<Cart />} />
+          {/* <Route path="dashboard/add-course" element={<AddCourse/>}/> */}
 
-          
-          {
-            User?.ACCOUNT_TYPE === ACCOUNT_TYPE.student && (
-              
-              <>
-              console.log("User is a student")
-              
-                <Route path="dashboard/cart"  element={<Cart/>}/>
-                <Route path="dashboard/enrolled-courses" element={<EnrolledCourses/>}/>
+          {User?.accountType === ACCOUNT_TYPE.Student && (
+            <>
+              <Route path="dashboard/cart" element={<Cart />} />
 
-              </>
-              
-            )
-          
-          }
+              <Route
+                path="dashboard/enrolled-courses"
+                element={<EnrolledCourses />}
+              />
+            </>
+          )}
 
           {/* {
             User?.ACCOUNT_TYPE === ACCOUNT_TYPE.Instructor && (
@@ -147,27 +145,58 @@ const App = () => {
             )
           } */}
 
-
-           {
-        User?.accountType === ACCOUNT_TYPE.Instructor && (
-          <>
-          <Route path="dashboard/instructor" element={<Instructor />} />
-          <Route path="dashboard/add-course" element={<AddCourse />} />
-           <Route path="dashboard/my-courses" element={<MyCourses />} /> 
-          {/* <Route path="dashboard/edit-course/:courseId" element={<EditCourse />} /> */}
-          
-          </>
-        )
-      }
-          
-
-
-
-
-           
-           
-
+          {User?.accountType === ACCOUNT_TYPE.Instructor && (
+            <>
+              <Route path="dashboard/instructor" element={<Instructor />} />
+              <Route path="dashboard/add-course" element={<AddCourse />} />
+              <Route path="dashboard/my-courses" element={<MyCourses />} />
+              <Route
+                path="dashboard/edit-course/:courseId"
+                element={<EditCourse />}
+              />
+            </>
+          )}
         </Route>
+
+        {/* <Route
+          element={
+            <PrivateRoute>
+              <ViewCourse />
+            </PrivateRoute>
+          }
+        ></Route>
+
+        
+        {
+          User?.accountType === ACCOUNT_TYPE.STUDENT && (
+            <>
+              <Route
+                path="view-course/:courseId/section/:sectionId/sub-section/:subSectionId"
+                element={
+                  <PrivateRoute>
+                    <VideoDetails />
+                  </PrivateRoute>
+                }
+              />
+            </>
+          )
+        } */}
+
+        <Route
+          path="/view-course/:courseId/section/:sectionId/sub-section/:subSectionId"
+          element={
+            <PrivateRoute>
+              <ViewCourse>
+                <VideoDetails />
+              </ViewCourse>
+            </PrivateRoute>
+          }
+        />
+
+
+
+
+
 
         <Route path="*" element={<Error />} />
       </Routes>

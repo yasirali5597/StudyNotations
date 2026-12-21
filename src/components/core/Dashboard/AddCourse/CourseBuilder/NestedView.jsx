@@ -280,7 +280,7 @@ const NestedView = ({ handleChangeEditSectionName }) => {
             <summary className="flex items-center justify-between border-b border-gray-600 p-3 cursor-pointer">
               <div className="flex items-center gap-x-3">
                 <RxDropdownMenu />
-                <p className="text-gray-300">Section {index+1}: {section?.sectionName}</p>
+                <p className="text-gray-300"> {section?.sectionName}</p>
                
                 
               </div> 
@@ -323,19 +323,24 @@ const NestedView = ({ handleChangeEditSectionName }) => {
               </div>
             </summary>
 
-            <div className="p-3">
+            <div className="p-4 rounded-md">
+            {console.log("SECTION OBJECT1:", section)}
+            {console.log("SUBSECTION OBJECT1:", section?.subSection)}
+                    <p className="text-gray-300"></p>
+
+
               {section?.subSection?.map((data) => (
                 <div
                   key={data?._id}
                   onClick={() => setViewSubSection(data)}
-                  className="flex items-center justify-between gap-x-3 border-b border-gray-600 py-3 cursor-pointer"
+                  className="flex bg-gray-600 items-center rounded-lg justify-between gap-x-3 border-b border-gray-600 py-3 cursor-pointer p-4 "
                 >
                   <div className="flex items-center gap-x-3">
                     <RxDropdownMenu />
                     <p>{data?.title}</p>
                   </div>
 
-                  <div className="flex items-center gap-x-3">
+                  <div className="flex items-center gap-x-3 p-2 ">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
@@ -373,15 +378,16 @@ const NestedView = ({ handleChangeEditSectionName }) => {
               <button
                 onClick={() => {
                   console.log("SECTION OBJECT3:", section);
-                  // console.log("SECTION ID3:", section?._id);
-                  // console.log("SECTION NAME3:", section?.sectionName);
-                  // console.log("clicked add lecture");
+                  console.log("SECTION ID3:", section?._id);
+                  console.log("SECTION NAME3:", section?.sectionName);
+                  console.log("clicked add lecture");
                 
                 setAddSubSection(section)}}
                 className="mt-4 flex items-center gap-x-2 text-yellow-500 "
               >
+              {/* <p>in this list </p> */}
                 <AiOutlinePlus />
-                <p>Add Lecture</p>
+                <p>Add Lecture1</p>
               </button>
             </div>
           </details>

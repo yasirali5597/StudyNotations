@@ -85,3 +85,7 @@ exports.courseEnrollmentEmail = (courseName, name) => {
     
     </html>`;
   };
+
+
+
+//   module.exports = CourseEnrollmentEmail;

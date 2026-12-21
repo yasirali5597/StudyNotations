@@ -1,4 +1,4 @@
-const mongoose = require("mongoose"); 
+const mongoose = require('mongoose');
 
 const courseProgress = new mongoose.Schema({
     courseId: {
@@ -6,10 +6,18 @@ const courseProgress = new mongoose.Schema({
         required: true,
         ref: "Course"
     },
-    completedVideos: {
-        type: monngoose.Schema.Types.ObjectId, 
-        ref: "SubSection" 
-    }
+    userId:{
+      type:mongoose.Schema.Types.ObjectId, 
+      ref:"User"
+    },
+
+    completedVideos: 
+     [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "SubSection",
+    },
+  ],
 
 });
 

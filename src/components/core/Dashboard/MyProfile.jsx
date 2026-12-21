@@ -36,7 +36,7 @@ export default function MyProfile() {
   }
 
   return (
-    <div className="mx-auto w-11/12 max-w-[1000px] py-10 text-white">
+    <div className="mx-auto w-11/12 max-w-[1000px] py-14 text-white ">
 
       {/* Page Heading */}
       <h1 className="mb-10 text-3xl font-medium">

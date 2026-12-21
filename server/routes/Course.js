@@ -4,21 +4,30 @@ const router = express.Router()
 
 // Import the Controllers
 
-// Course Controllers Import
 const {
   createCourse,
   getAllCourses,
   getCourseDetails,
+  getFullCourseDetails,   // add
   editCourses,
+  getInstructorCourses,
+  deleteCourse,           // add
 } = require("../controllers/Course")
+
+// const { updateCourseProgress } = require("../controllers/courseProgress") // add
 
 
 // Categories Controllers Import
 const {
   showAllCategories,
   createCategory,
-  categoryPageDetails,
 } = require("../controllers/Category")
+
+const {updateCourseProgress} = require( "../controllers/courseProgress")
+
+const {
+  getCategoryPageDetails,
+} = require("../controllers/Course");
 
 // Sections Controllers Import
 const {
@@ -44,9 +53,9 @@ const {
 // Importing Middlewares
 const { auth, isInstructor, isStudent, isAdmin } = require("../middlewares/auth")
 
-// ********************************************************************************************************
+
+
 //                                      Course routes
-// ********************************************************************************************************
 
 // Courses can Only be Created by Instructors
 router.post("/createCourse", auth, isInstructor, createCourse)
@@ -75,7 +84,8 @@ router.post("/getCourseDetails", getCourseDetails)
 // TODO: Put IsAdmin Middleware here
 router.post("/createCategory", auth, isAdmin, createCategory)
 router.get("/showAllCategories", showAllCategories)
-router.post("/getCategoryPageDetails", categoryPageDetails)
+
+router.post("/getCategoryPageDetails",getCategoryPageDetails);
 
 // ********************************************************************************************************
 //                                      Rating and Review
@@ -83,5 +93,13 @@ router.post("/getCategoryPageDetails", categoryPageDetails)
 router.post("/createRating", auth, isStudent, createRating)
 router.get("/getAverageRating", getAverageRating)
 router.get("/getReviews", getAllRating)
+
+router.post("/getFullCourseDetails", auth, getFullCourseDetails)
+router.delete("/deleteCourse",auth , isInstructor, deleteCourse)
+router.post("/updateCourseProgress", auth, isStudent, updateCourseProgress)
+
+
+router.get("/getInstructorCourses", auth, isInstructor, getInstructorCourses)
+
 
 module.exports = router

@@ -11,6 +11,7 @@ import LearningLanguageSection from "../components/core/HomePage/LearningLanguag
 import InstructorSection from "../components/core/HomePage/InstructorSection";
 import Footer from "../components/comman/Footer";
 import ExploreMore from "../components/core/HomePage/ExploreMore";
+import ReviewSlider from "../components/comman/ReviewSlider"
 
 const Home = () => {
   return (
@@ -18,7 +19,7 @@ const Home = () => {
       {/*Section1  */}
       <div
         className="relative mx-auto flex flex-col w-11/12 max-w-maxContent items-center 
-      text-white justify-between "
+      text-white justify-between my-6"
       >
         <Link to={"/signup"}>
           <div
@@ -200,6 +201,7 @@ const Home = () => {
           review from Other Learners
         </h2>
         {/* Review Slider here */}
+        <ReviewSlider/>
       </div>
 
       {/*Footer */}

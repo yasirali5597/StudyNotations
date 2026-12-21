@@ -41,19 +41,19 @@ export default function CoursesTable({ courses, setCourses }) {
 
   return (
     <>
-      <Table className="rounded-xl border border-richblack-800 ">
+      <Table className="rounded-xl border border-gray-800 ">
         <Thead>
-          <Tr className="flex gap-x-10 rounded-t-md border-b border-b-richblack-800 px-6 py-2">
-            <Th className="flex-1 text-left text-sm font-medium uppercase text-white">
+          <Tr className="flex gap-x-10 rounded-t-md border-b border-b-gray-800 px-6 py-2">
+            <Th className="flex-1 text-left text-sm font-medium uppercase text-gray-400">
               Courses
             </Th>
-            <Th className="text-left text-sm font-medium uppercase text-white">
+            <Th className="text-left text-sm font-medium uppercase text-gray-400">
               Duration
             </Th>
-            <Th className="text-left text-sm font-medium uppercase text-white">
+            <Th className="text-left text-sm font-medium uppercase text-gray-400">
               Price
             </Th>
-            <Th className="text-left text-sm font-medium uppercase text-white">
+            <Th className="text-left text-sm font-medium uppercase text-gray-400">
               Actions
             </Th>
           </Tr>
@@ -82,7 +82,7 @@ export default function CoursesTable({ courses, setCourses }) {
                     <p className="text-lg font-semibold text-white">
                       {course.courseName}
                     </p>
-                    <p className="text-xs text-white">
+                    <p className="text-xs text-gray-500">
                       {course.courseDescription.split(" ").length >
                       TRUNCATE_LENGTH
                         ? course.courseDescription
@@ -91,18 +91,18 @@ export default function CoursesTable({ courses, setCourses }) {
                             .join(" ") + "..."
                         : course.courseDescription}
                     </p>
-                    <p className="text-[12px] text-white">
+                    <p className="text-[12px] text-gray-500">
                       Created: {formatDate(course.createdAt)}
                     </p>
                     {course.status === COURSE_STATUS.DRAFT ? (
-                      <p className="flex w-fit flex-row items-center gap-2 rounded-full bg-richblack-700 px-2 py-[2px] text-[12px] font-medium text-pink-100">
+                      <p className="flex w-fit flex-row items-center gap-2 rounded-full bg-gray-700 px-2 py-[2px] text-[12px] font-medium text-pink-500">
                         <HiClock size={14} />
                         Drafted
                       </p>
                     ) : (
-                      <p className="flex w-fit flex-row items-center gap-2 rounded-full bg-richblack-700 px-2 py-[2px] text-[12px] font-medium text-yellow-100">
-                        <div className="flex h-3 w-3 items-center justify-center rounded-full bg-yellow-100 text-richblack-700">
-                          <FaCheck size={8} />
+                      <p className="flex w-fit flex-row items-center gap-2 rounded-full border-[0.5px] border-blue-600 px-2 py-[4px] text-[12px] font-medium text-blue-600">
+                        <div className="flex h-3 w-3 items-center justify-center rounded-full bg-blue-700 text-gray-700 font-family: Arial, sans-serif">
+                          <FaCheck size={8} color="blue" />
                         </div>
                         Published
                       </p>
@@ -112,8 +112,9 @@ export default function CoursesTable({ courses, setCourses }) {
                 <Td className="text-sm font-medium text-white">
                   2hr 30min
                 </Td>
-                <Td className="text-sm font-medium text-white">
-                  ₹{course.price}
+                <Td className="text-sm font-medium text-green-600 ">
+                <span className="text-green-600 mr-1">₹</span>
+                  {course.price}
                 </Td>
                 <Td className="text-sm font-medium text-white ">
                   <button

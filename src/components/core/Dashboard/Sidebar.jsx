@@ -12,41 +12,50 @@ export default function Sidebar() {
   const { user, loading: profileLoading } = useSelector(
     (state) => state.profile
   )
-  console.log(user);
-console.log(user?.accountType);
-  
+
   const { loading: authLoading } = useSelector((state) => state.auth)
+
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  // to keep track of confirmation modal
+
   const [confirmationModal, setConfirmationModal] = useState(null)
 
   if (profileLoading || authLoading) {
     return (
-      <div className="grid h-[calc(100vh-3.5rem)] min-w-[220px] items-center border-r-[1px] border-r-richblack-700 bg-gray-800">
+      <div className="grid h-[calc(100vh-3.5rem)] min-w-[220px] items-center border-r border-r-richblack-700 bg-gray-800">
         <div className="spinner"></div>
       </div>
     )
   }
 
+  const filteredLinks = sidebarLinks.filter((link) => {
+    if (!link.type) return true
+    return link.type === user?.accountType
+  })
+
   return (
     <>
-      <div className="flex h-[calc(100vh-3.5rem)] min-w-[220px] flex-col border-r-[1px] border-r-richblack-700 bg-richblack-800 py-10">
+      <div className="flex h-[calc(100vh-3.5rem)] min-w-[220px] flex-col border-r border-r-richblack-700 bg-richblack-800 py-16">
         <div className="flex flex-col">
-          {sidebarLinks.map((link) => {
-            if (link.type && user?.accountType !== link.type) return null
-            return (
-              <SidebarLink key={link.id} link={link} iconName={link.icon} />
-            )
-          })}
+          {filteredLinks.map((link) => (
+            <SidebarLink key={link.id} link={link} />
+          ))}
         </div>
-        <div className="mx-auto mt-6 mb-6 h-[1px] w-10/12 bg-gray-700" />
+
+        <div className="mx-auto mb-6 mt-6 h-[1px] w-10/12 bg-gray-700" />
+
         <div className="flex flex-col">
           <SidebarLink
-            link={{ name: "Settings", path: "/dashboard/settings" }}
-            iconName="VscSettingsGear"
+            link={{
+              id: "settings",
+              name: "Settings",
+              path: "/dashboard/settings",
+              icon: "VscSettingsGear",
+            }}
           />
+
           <button
+            type="button"
             onClick={() =>
               setConfirmationModal({
                 text1: "Are you sure?",
@@ -66,7 +75,13 @@ console.log(user?.accountType);
           </button>
         </div>
       </div>
-      {confirmationModal && <ConfirmationModal modalData={confirmationModal} />}
+
+      {confirmationModal && (
+        <ConfirmationModal
+          modalData={confirmationModal}
+          setModalData={setConfirmationModal}
+        />
+      )}
     </>
   )
 }
